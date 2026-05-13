@@ -281,6 +281,85 @@ func TestTransform(t *testing.T) {
 				),
 			}},
 		},
+		{
+			name:        "Upstream only",
+			fixturePath: "testdata/upstream-only-CVE-2024-99999.json",
+			want: []transformers.RelatedEntries{{
+				VulnerabilityHandle: &db.VulnerabilityHandle{
+					Name:          "ECHO-upstream-only-2024-99999",
+					Status:        db.VulnerabilityActive,
+					ProviderID:    "osv",
+					Provider:      expectedProvider(),
+					ModifiedDate:  timeRef(time.Date(2024, time.March, 2, 0, 0, 0, 0, time.UTC)),
+					PublishedDate: timeRef(time.Date(2024, time.March, 1, 0, 0, 0, 0, time.UTC)),
+					BlobValue: &db.VulnerabilityBlob{
+						ID:          "ECHO-upstream-only-2024-99999",
+						Description: "Cross-reference appears only via the OSV 1.7 upstream field.",
+						Aliases:     []string{"CVE-2024-99999"},
+					},
+				},
+				Related: affectedPkgSlice(
+					db.AffectedPackageHandle{
+						Package: &db.Package{
+							Name:      "fictional-pkg",
+							Ecosystem: "npm",
+						},
+						BlobValue: &db.PackageBlob{
+							Ranges: []db.Range{{
+								Version: db.Version{
+									Type:       "semver",
+									Constraint: ">=1.0.0,<1.2.0",
+								},
+								Fix: &db.Fix{
+									Version: "1.2.0",
+									State:   db.FixedStatus,
+								},
+							}},
+						},
+					},
+				),
+			}},
+		},
+		{
+			name:        "Upstream + Aliases overlap dedup",
+			fixturePath: "testdata/upstream-overlap-2024-12345.json",
+			want: []transformers.RelatedEntries{{
+				VulnerabilityHandle: &db.VulnerabilityHandle{
+					Name:          "ECHO-overlap-2024-12345",
+					Status:        db.VulnerabilityActive,
+					ProviderID:    "osv",
+					Provider:      expectedProvider(),
+					ModifiedDate:  timeRef(time.Date(2024, time.April, 2, 0, 0, 0, 0, time.UTC)),
+					PublishedDate: timeRef(time.Date(2024, time.April, 1, 0, 0, 0, 0, time.UTC)),
+					BlobValue: &db.VulnerabilityBlob{
+						ID:          "ECHO-overlap-2024-12345",
+						Description: "aliases and upstream overlap on the same CVE; upstream also carries a GHSA.",
+						Aliases:     []string{"CVE-2024-12345", "GHSA-aaaa-bbbb-cccc"},
+					},
+				},
+				Related: affectedPkgSlice(
+					db.AffectedPackageHandle{
+						Package: &db.Package{
+							Name:      "fictional-pkg",
+							Ecosystem: "npm",
+						},
+						BlobValue: &db.PackageBlob{
+							CVEs: []string{"CVE-2024-12345"},
+							Ranges: []db.Range{{
+								Version: db.Version{
+									Type:       "semver",
+									Constraint: ">=2.0.0,<2.1.0",
+								},
+								Fix: &db.Fix{
+									Version: "2.1.0",
+									State:   db.FixedStatus,
+								},
+							}},
+						},
+					},
+				),
+			}},
+		},
 	}
 	t.Parallel()
 	for _, testToRun := range tests {

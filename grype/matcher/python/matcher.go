@@ -31,5 +31,25 @@ func (m *Matcher) Type() match.MatcherType {
 }
 
 func (m *Matcher) Match(store vulnerability.Provider, p pkg.Package) ([]match.Match, []match.IgnoreFilter, error) {
-	return internal.MatchPackageByEcosystemAndCPEs(store, p, m.Type(), m.cfg.UseCPEs)
+	matches, ignores, err := internal.MatchPackageByEcosystemAndCPEs(store, p, m.Type(), m.cfg.UseCPEs)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	if hasEchoPatchMarker(p.Version) {
+		suppressed, err := echoSuppressionIDs(store, p)
+		if err != nil {
+			return nil, nil, err
+		}
+		matches = dropSuppressedMatches(matches, suppressed)
+
+		echoMatches, echoIgnores, err := matchEchoPython(store, p, m.Type())
+		if err != nil {
+			return nil, nil, err
+		}
+		matches = append(matches, echoMatches...)
+		ignores = append(ignores, echoIgnores...)
+	}
+
+	return matches, ignores, nil
 }

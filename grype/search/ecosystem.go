@@ -17,9 +17,20 @@ func ByEcosystem(lang syftPkg.Language, t syftPkg.Type) vulnerability.Criteria {
 	}
 }
 
+// ByExactEcosystem returns criteria that searches with a literal ecosystem
+// string as stored in the DB, bypassing syft Language/Type normalization. Use
+// this for vendor-prefixed ecosystems (e.g. "Echo:PyPi") that aren't reachable
+// via the standard package-type mapping.
+func ByExactEcosystem(ecosystem string) vulnerability.Criteria {
+	return &EcosystemCriteria{
+		ExactEcosystem: ecosystem,
+	}
+}
+
 type EcosystemCriteria struct {
-	Language    syftPkg.Language
-	PackageType syftPkg.Type
+	Language       syftPkg.Language
+	PackageType    syftPkg.Type
+	ExactEcosystem string
 }
 
 func (c *EcosystemCriteria) MatchesVulnerability(value vulnerability.Vulnerability) (bool, string, error) {

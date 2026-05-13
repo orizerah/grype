@@ -99,6 +99,9 @@ func (b *searchQueryBuilder) handleEcosystem(c *search.EcosystemCriteria) {
 
 	// the v6 store normalizes ecosystems around the syft package type, so that field is preferred
 	switch {
+	case c.ExactEcosystem != "":
+		// caller asked for a literal ecosystem string (e.g. vendor-prefixed "Echo:PyPi")
+		b.query.pkgSpec.Ecosystem = c.ExactEcosystem
 	case c.PackageType != "" && c.PackageType != syftPkg.UnknownPkg:
 		// prefer to match by a non-blank, known package type
 		b.query.pkgType = c.PackageType
