@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.7.0",
+  "id": "ECHO-overlap-2024-12345",
+  "details": "aliases and upstream overlap on the same CVE; upstream also carries a GHSA.",
+  "aliases": [
+    "CVE-2024-12345"
+  ],
+  "upstream": [
+    "CVE-2024-12345",
+    "GHSA-aaaa-bbbb-cccc"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "fictional-pkg",
+        "purl": "pkg:npm/fictional-pkg"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {"introduced": "2.0.0"},
+            {"fixed": "2.1.0"}
+          ]
+        }
+      ]
+    }
+  ],
+  "published": "2024-04-01T00:00:00Z",
+  "modified": "2024-04-02T00:00:00Z"
+}

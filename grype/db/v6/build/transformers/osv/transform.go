@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/google/osv-scanner/pkg/models"
+	"github.com/scylladb/go-set/strset"
 
 	"github.com/anchore/grype/grype/db/data"
 	"github.com/anchore/grype/grype/db/internal/codename"
@@ -32,11 +33,14 @@ func Transform(vulnerability unmarshal.OSVVulnerability, state provider.State) (
 	}
 
 	isAdvisory := isAdvisoryRecord(vulnerability)
-	aliases := vulnerability.Aliases
-
+	var related []string
 	if isAdvisory {
-		aliases = append(aliases, vulnerability.Related...)
+		related = vulnerability.Related
 	}
+	// Upstream is the OSV 1.7+ field carrying CVE/GHSA cross-references for
+	// records derived from another vulnerability. Several producers use it
+	// instead of (or in addition to) aliases.
+	aliases := mergeUniqueStrings(vulnerability.Aliases, vulnerability.Upstream, related)
 
 	in := []any{
 		db.VulnerabilityHandle{
@@ -691,4 +695,21 @@ func createUnaffectedRange(fixedVersion string, fixByVersion map[string]db.FixAv
 			Constraint: normalizeConstraint(constraint, rangeType),
 		},
 	}
+}
+
+// mergeUniqueStrings concatenates groups in order, skipping empty values and
+// any later occurrence of a value already seen.
+func mergeUniqueStrings(groups ...[]string) []string {
+	seen := strset.New()
+	var out []string
+	for _, g := range groups {
+		for _, s := range g {
+			if s == "" || seen.Has(s) {
+				continue
+			}
+			seen.Add(s)
+			out = append(out, s)
+		}
+	}
+	return out
 }
