@@ -1,0 +1,65 @@
+{
+  "identifier": "github:python/ghsa-6vgw-5pg2-w6jp",
+  "item": {
+    "Advisory": {
+      "CVE": [
+        "CVE-2026-1703"
+      ],
+      "CVSS": {
+        "base_metrics": {
+          "base_score": 7.5,
+          "base_severity": "High",
+          "exploitability_score": 3.9,
+          "impact_score": 3.6
+        },
+        "status": "N/A",
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "version": "3.1"
+      },
+      "Classification": "GENERAL",
+      "FixedIn": [
+        {
+          "available": {
+            "date": "2026-05-17",
+            "kind": "first-observed"
+          },
+          "ecosystem": "python",
+          "identifier": "25.3",
+          "name": "pip",
+          "namespace": "github:python",
+          "range": "< 25.3"
+        }
+      ],
+      "Metadata": {
+        "CVE": [
+          "CVE-2026-1703"
+        ]
+      },
+      "Severity": "High",
+      "Summary": "Test upstream disclosure for pip paired with the echo NAK (fabricated range so 25.2+echo.1 would be a false positive without the override)",
+      "cvss_severities": [
+        {
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+          "version": "3.1"
+        },
+        {
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+          "version": "4.0"
+        }
+      ],
+      "ghsaId": "GHSA-6vgw-5pg2-w6jp",
+      "namespace": "github:python",
+      "published": "2021-06-09T17:35:04Z",
+      "references": [
+        {
+          "url": "https://github.com/advisories/GHSA-6vgw-5pg2-w6jp"
+        }
+      ],
+      "updated": "2024-10-11T21:08:14Z",
+      "url": "https://github.com/advisories/GHSA-6vgw-5pg2-w6jp",
+      "withdrawn": null
+    },
+    "Vulnerability": {}
+  },
+  "schema": "https://raw.githubusercontent.com/anchore/vunnel/main/schema/vulnerability/github-security-advisory/schema-1.0.3.json"
+}

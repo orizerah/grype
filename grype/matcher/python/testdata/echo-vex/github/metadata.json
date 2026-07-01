@@ -1,0 +1,19 @@
+{
+  "provider": "github",
+  "version": 2,
+  "processor": "vunnel@0.57.0.post18+2c26472",
+  "schema": {
+    "version": "1.0.3",
+    "url": "https://raw.githubusercontent.com/anchore/vunnel/main/schema/provider-workspace-state/schema-1.0.3.json"
+  },
+  "urls": [
+    "https://api.github.com/graphql"
+  ],
+  "timestamp": "2026-05-17T14:52:04Z",
+  "listing": {
+    "path": "results/listing.xxh64",
+    "digest": "23b11ceebb855060",
+    "algorithm": "xxh64"
+  },
+  "store": "flat-file"
+}

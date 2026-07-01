@@ -1,0 +1,6 @@
+auto-generate: true
+extractions:
+    echo-osv:
+        - echo-7db2-03aa-5591
+    github:
+        - github:python/ghsa-6vgw-5pg2-w6jp
